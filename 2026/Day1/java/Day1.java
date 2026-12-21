@@ -48,6 +48,35 @@ public class Day1 {
     }
 
     public static void puzzle2() {
+        Path path = Paths.get(System.getProperty("user.dir") + "\\input");
+        try (BufferedReader reader = Files.newBufferedReader(path)) {
+            String line = null;
+            Map<Integer, Integer> counts = new HashMap<>();
+            while ((line = reader.readLine()) != null) {
+                int id = Integer.parseInt(line);
+                counts.put(id, counts.getOrDefault(id, 0) + 1);
+            }
 
+            Integer[] leastCommon = new Integer[3];
+            Comparator<Integer> sortByCount = (id1, id2) -> counts.get(id1) - counts.get(id2);
+            
+            Iterator<Integer> it = counts.keySet().iterator();
+            leastCommon[0] = it.next();
+            leastCommon[1] = it.next();
+            leastCommon[2] = it.next();
+            Arrays.sort(leastCommon, sortByCount);
+
+            while (it.hasNext()) {
+                int id = it.next();
+                if (counts.get(id) < counts.get(leastCommon[2])) {
+                    leastCommon[2] = id;
+                    Arrays.sort(leastCommon, sortByCount);
+                }
+            }
+
+            System.out.println("Puzzle 2: " + (leastCommon[0] * leastCommon[1] * leastCommon[2]));
+        } catch (IOException x) {
+            System.err.format("IOException: %s%n", x);
+        }
     }
 }
