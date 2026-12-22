@@ -48,8 +48,7 @@ public class Day2 {
 
             int pos = toPos('r');
             int totalDistance = 0;
-            boolean running = true;
-            while (running) {
+            while (true) {
                 int farthestPos = pos;
                 for (int i = 0; i < 6 && counts[farthestPos] == 0; i++) {
                     farthestPos = (farthestPos + 5) % 6;
