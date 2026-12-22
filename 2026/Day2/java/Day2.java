@@ -35,7 +35,38 @@ public class Day2 {
     }
 
     public static void puzzle2() {
+        Path path = Paths.get(System.getProperty("user.dir") + "\\input");
+        try (BufferedReader reader = Files.newBufferedReader(path)) {
+            int waypoint = -1;
+            int[] counts = new int[6];
+            while ((waypoint = reader.read()) != -1) {
+                if (waypoint == '\n') {
+                    continue;
+                }
+                counts[toPos((char) waypoint)]++;
+            }
 
+            int pos = toPos('r');
+            int totalDistance = 0;
+            boolean running = true;
+            while (running) {
+                int farthestPos = pos;
+                for (int i = 0; i < 6 && counts[farthestPos] == 0; i++) {
+                    farthestPos = (farthestPos + 5) % 6;
+                }
+                if (counts[farthestPos] == 0) {
+                    break;
+                }
+                totalDistance += distance(pos, farthestPos);
+                counts[farthestPos]--;
+                pos = farthestPos;
+                totalDistance += counts[pos] * 6;
+                counts[pos] = 0;
+            }
+            System.out.println("Puzzle 2: " + totalDistance);
+        } catch (IOException x) {
+            System.err.format("IOException: %s%n", x);
+        }
     }
 
     private static int toPos(char waypoint) {
@@ -48,5 +79,9 @@ public class Day2 {
             case 'v': return 5;
         }
         return -1;
+    }
+
+    private static int distance(int pos1, int pos2) {
+        return pos1 == pos2 ? 6 : (pos2 - pos1 + 6) % 6;
     }
 }
